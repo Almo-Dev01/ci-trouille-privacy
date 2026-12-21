@@ -47,6 +47,7 @@ Pour fonctionner, le jeu utilise des services de **Google Firebase** :
 - **Firebase Authentication** (connexion anonyme) : donne au téléphone un identifiant anonyme, sans compte ni mot de passe, pour que seul ce téléphone puisse modifier ses scores.
 - **Cloud Firestore** : stocke le classement mondial, dans un centre de données situé dans l'Union européenne.
 - **Firebase Remote Config** : permet d'ouvrir ou de fermer le classement mondial à distance. Il utilise un identifiant d'installation de l'application.
+- **Firebase App Check** et **Google Play Integrity** : vérifient que les échanges viennent bien du vrai jeu, installé depuis Google Play sur un vrai téléphone, pour empêcher les faux scores. Le téléphone transmet pour cela à Google des informations techniques sur l'application (nom, version, certificat de signature) et sur l'appareil (attestation d'intégrité). Elles servent uniquement à cette vérification de sécurité.
 
 Comme pour tout service en ligne, Google traite l'adresse IP du téléphone lors de ces échanges. Google agit comme **sous-traitant** : il ne peut pas utiliser ces données pour son propre compte. Certaines données techniques peuvent être traitées hors de l'Union européenne. Ces transferts sont encadrés par les garanties prévues par le RGPD (clauses contractuelles types de la Commission européenne). Voir aussi la [politique de confidentialité de Firebase](https://firebase.google.com/support/privacy).
 
@@ -126,6 +127,7 @@ The game uses **Google Firebase** services:
 - **Firebase Authentication** (anonymous sign-in): gives the phone an anonymous identifier, with no account or password, so that only this phone can change its scores.
 - **Cloud Firestore**: stores the world leaderboard, in a data center located in the European Union.
 - **Firebase Remote Config**: lets us open or close the world leaderboard remotely. It uses an app installation identifier.
+- **Firebase App Check** and **Google Play Integrity**: check that requests really come from the genuine game, installed from Google Play on a real phone, to prevent fake scores. To do this, the phone sends Google technical information about the app (name, version, signing certificate) and about the device (an integrity attestation). It is used only for this security check.
 
 As with any online service, Google processes the phone's IP address during these exchanges. Google acts as a **processor**: it may not use this data for its own purposes. Some technical data may be processed outside the European Union; such transfers are covered by the safeguards provided by the GDPR (European Commission standard contractual clauses). See also the [Firebase privacy information](https://firebase.google.com/support/privacy).
 
